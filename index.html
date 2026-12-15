@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kajal Mulani | The Cake Studio</title>
+<meta name="description" content="Kajal Mulani is a cake artist, culinary expert and cooking instructor based in Kishangarh, Ajmer, Rajasthan.">
+
+<!--
+=====================================================================
+ HOW TO REPLACE PHOTOGRAPHS
+=====================================================================
+ Keep this file (index.html) next to a folder named "images".
+ To change a photo, either:
+   (a) save your new photo in the images folder using the SAME file name, or
+   (b) change the filename inside the matching <img src="..."> below.
+
+ Search this file for the file name to find each photo:
+   images/kajal-portrait.jpg         -> Hero section (main portrait)
+   images/superchef-award.jpg        -> Achievements: Super Chef Rajasthan
+   images/national-qualification.jpg -> Achievements: Qualified for Nationals
+   images/chef-kunal-kapur.jpg       -> Achievements: Meeting with Chef Kunal Kapur
+   images/teaching-experience.jpg    -> Teaching section
+   images/wedding-cake-training.jpg  -> Professional Training section
+
+ If a face is cut off, adjust "object-position" in the style attribute of
+ that image (for example: object-position: 50% 20%  = focus higher up).
+=====================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ================= DESIGN TOKENS (edit colours/fonts here) ================= */
+:root{
+  --ivory:#fbf7ef;
+  --cream:#f3ead9;
+  --beige:#e4d5bb;
+  --chocolate:#3b2417;
+  --cocoa:#6b4a38;
+  --gold:#b8955a;
+  --serif:"Cormorant Garamond","Georgia","Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --wrap:74rem; /* in rem so the layout grows on big screens and TVs */
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:300;font-size:1.05rem;line-height:1.75;color:var(--chocolate);background:var(--ivory);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
+section{padding:clamp(4.5rem,9vw,8rem) 0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(2.1rem,4.6vw,3.6rem);margin-bottom:1.5rem;max-width:18ch}
+h3{font-size:1.7rem}
+p{max-width:60ch}
+.kicker{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:1.1rem;display:block}
+
+/* ================= PHOTO FRAMES (all photos are real <img> tags) ================= */
+.photo{position:relative;overflow:hidden;background:var(--beige)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:0;background:var(--ivory);transform-origin:top;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.in .photo::after,.photo.in::after{transform:scaleY(0)} /* subtle image reveal */
+
+/* ================= LOADER ================= */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ivory);display:grid;place-items:center;transition:opacity .7s ease,visibility .7s}
+.loader span{font-family:var(--serif);font-size:2.2rem;font-style:italic;color:var(--gold);letter-spacing:.05em}
+.loaded .loader{opacity:0;visibility:hidden}
+
+/* ================= NAVIGATION ================= */
+header{position:fixed;inset:0 0 auto 0;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);z-index:50;transition:background .4s,box-shadow .4s}
+header.solid{background:rgba(251,247,239,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(59,36,23,.1)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:4.5rem}
+.brand{font-family:var(--serif);font-size:1.4rem;font-weight:600;text-decoration:none;letter-spacing:.04em}
+.menu{display:flex;gap:2rem;list-style:none}
+.menu a{text-decoration:none;font-size:.88rem;letter-spacing:.06em;position:relative;padding:.3rem 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.menu a:hover::after{transform:scaleX(1)}
+.burger{display:none;background:none;border:0;cursor:pointer;width:44px;height:44px;position:relative}
+.burger i{position:absolute;left:10px;right:10px;height:1.5px;background:var(--chocolate);transition:transform .3s,opacity .3s}
+.burger i:nth-child(1){top:16px}.burger i:nth-child(2){top:22px}.burger i:nth-child(3){top:28px}
+.open .burger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.open .burger i:nth-child(2){opacity:0}
+.open .burger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ================= HERO ================= */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:7rem 0 4rem;background:linear-gradient(100deg,var(--ivory) 55%,var(--cream) 55%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.hero .roles{font-size:.78rem;letter-spacing:.2em;color:var(--gold);font-weight:500;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(2.4rem,6.4vw,5.6rem);margin-bottom:1.8rem}
+.hero p{font-size:1.1rem;color:var(--cocoa);margin-bottom:2.2rem}
+.explore{display:inline-flex;align-items:center;gap:1rem;text-decoration:none;font-size:.9rem;letter-spacing:.08em;border-bottom:1px solid var(--gold);padding-bottom:.4rem}
+.explore b{font-weight:400;display:inline-block;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.portrait{position:relative;justify-self:center;width:min(100%,28.75rem)}
+.portrait .photo{aspect-ratio:4/5;border-radius:240px 240px 24px 24px;box-shadow:0 30px 60px -30px rgba(59,36,23,.45)}
+.portrait .photo img{object-position:50% 20%}
+.portrait::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border:1px solid var(--gold);border-radius:254px 254px 28px 28px;z-index:-1}
+.portrait-label{position:absolute;left:-1.5rem;bottom:2.5rem;background:var(--chocolate);color:var(--ivory);padding:.9rem 1.4rem;font-family:var(--serif);font-size:1.15rem;font-style:italic;letter-spacing:.02em}
+
+/* ================= ABOUT ================= */
+.about{background:var(--ivory)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.facts{display:grid;gap:0}
+.fact{display:flex;align-items:baseline;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--beige)}
+.fact:first-child{border-top:1px solid var(--beige)}
+.fact strong{font-family:var(--serif);font-size:2.6rem;font-weight:500;color:var(--gold);min-width:3.2ch;line-height:1}
+.fact span{color:var(--cocoa)}
+.about-text p+p{margin-top:1rem}
+
+/* ================= JOURNEY (timeline, order not implied) ================= */
+.journey{background:var(--cream)}
+.timeline{position:relative;margin-top:3rem;padding-left:2.2rem;max-width:760px}
+.timeline::before{content:"";position:absolute;left:5px;top:.6rem;bottom:.6rem;width:1px;background:var(--gold)}
+.step{position:relative;padding-bottom:2.2rem}
+.step:last-child{padding-bottom:0}
+.step::before{content:"";position:absolute;left:-2.2rem;top:.55rem;width:11px;height:11px;border-radius:50%;background:var(--ivory);border:1.5px solid var(--gold)}
+.step h3{font-size:1.55rem;margin-bottom:.3rem}
+.step p{color:var(--cocoa)}
+
+/* ================= ACHIEVEMENTS ================= */
+.achievements{background:var(--ivory)}
+.ach-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,3vw,3rem);margin-top:3rem}
+.ach .photo{aspect-ratio:4/3;margin-bottom:1.4rem}
+.ach h3{margin-bottom:.5rem}
+.ach p{color:var(--cocoa)}
+.feature{margin-top:clamp(3rem,6vw,5rem);display:grid;grid-template-columns:1.35fr 1fr;background:var(--chocolate);color:var(--ivory)}
+.feature .photo{min-height:32rem;background:var(--cocoa)}
+.feature .photo::after{background:var(--chocolate)}
+.feature .photo img{object-position:50% 25%}
+.feature-text{padding:clamp(2rem,5vw,4.5rem);display:flex;flex-direction:column;justify-content:center}
+.feature-text h3{font-size:clamp(2rem,3.4vw,3rem);margin-bottom:1.2rem}
+.feature-text p{color:var(--beige)}
+.feature-text .kicker{color:var(--gold)}
+
+/* ================= TEACHING ================= */
+.teaching{background:var(--cream)}
+.teach-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.teaching .photo{aspect-ratio:5/4}
+.schools{list-style:none;margin:1.8rem 0 2.2rem}
+.schools li{font-family:var(--serif);font-size:1.5rem;padding:.55rem 0;border-bottom:1px solid var(--beige)}
+.topics-title{font-size:.9rem;color:var(--cocoa);margin-bottom:.8rem}
+.topics{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.5;color:var(--cocoa);display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;max-width:100%}
+.topics span{display:inline-flex;align-items:baseline;gap:.5rem}
+.topics span::before{content:"\2022";color:var(--gold);font-style:normal}
+.teach-grid>*,.train-grid>*,.about-grid>*,.feature>*{min-width:0} /* stops long content from pushing past the screen */
+.schools li,.places li,.skills li,h1,h2,h3,p{overflow-wrap:break-word}
+
+/* ================= TRAINING ================= */
+.training{background:var(--ivory)}
+.train-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.training .photo{aspect-ratio:4/5;max-height:38rem;border-radius:24px 24px 240px 24px}
+.training .photo img{object-position:50% 30%}
+
+/* ================= EXPERTISE (typography-led) ================= */
+.expertise{background:var(--chocolate);color:var(--ivory);text-align:center}
+.expertise .kicker{color:var(--gold)}
+.expertise h2{margin-inline:auto}
+.skills{list-style:none;margin-top:2.5rem}
+.skills li{font-family:var(--serif);font-size:clamp(2rem,5.5vw,4.4rem);line-height:1.25;color:var(--beige);transition:color .4s,letter-spacing .5s}
+.skills li:nth-child(even){font-style:italic;color:var(--gold)}
+.skills li:hover{color:var(--ivory);letter-spacing:.02em}
+
+/* ================= REACH ================= */
+.reach{background:var(--ivory)}
+.places{list-style:none;display:flex;flex-wrap:wrap;gap:.8rem 0;margin-top:2.2rem}
+.places li{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);padding-right:1.4rem;margin-right:1.4rem;border-right:1px solid var(--gold);line-height:1.2}
+.places li:last-child{border-right:0}
+
+/* ================= PHILOSOPHY ================= */
+.philosophy{background:var(--cream);text-align:center;position:relative}
+.philosophy blockquote{font-family:var(--serif);font-size:clamp(1.6rem,3.4vw,2.7rem);line-height:1.4;font-weight:400;max-width:26em;margin:0 auto}
+.philosophy::before{content:"\201C";display:block;font-family:var(--serif);font-size:7rem;line-height:.6;color:var(--gold);margin-bottom:1.5rem}
+
+/* ================= FOOTER ================= */
+footer{background:var(--chocolate);color:var(--ivory);text-align:center;padding:6rem 0 3rem}
+footer h2{margin:0 auto .6rem;max-width:none;font-size:clamp(2.4rem,6vw,4.6rem);letter-spacing:.12em}
+footer .roles{color:var(--beige);letter-spacing:.14em;font-size:.9rem}
+footer .studio{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.8rem;margin-top:2.6rem}
+footer .place{color:var(--beige);margin:.4rem auto 0}
+footer small{display:block;margin-top:4rem;color:var(--cocoa);font-size:.8rem}
+
+/* ================= SCROLL REVEAL (one gentle effect) ================= */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:900px){
+  .hero{background:var(--ivory)}
+  .hero-grid,.about-grid,.teach-grid,.train-grid,.feature{grid-template-columns:1fr}
+  .ach-pair{grid-template-columns:1fr}
+  .portrait{order:-1;width:min(82%,380px)}
+  .portrait-label{left:-.5rem}
+  .hero{padding-top:6rem}
+  .feature .photo{min-height:24rem}
+  .burger{display:block}
+  .menu{position:fixed;inset:4.5rem 0 auto 0;max-height:calc(100vh - 4.5rem);overflow-y:auto;flex-direction:column;gap:0;background:var(--ivory);padding:1rem 1.5rem 2rem;box-shadow:0 20px 30px -20px rgba(59,36,23,.3);transform:translateY(-120%);transition:transform .45s ease;z-index:-1}
+  .open .menu{transform:none}
+  .menu a{display:block;padding:.9rem 0;font-size:1.1rem;border-bottom:1px solid var(--beige)}
+  header.open{background:var(--ivory)}
+}
+/* ===== Tablets / small laptops ===== */
+@media (min-width:901px) and (max-width:1100px){
+  .menu{gap:1.2rem}
+  .menu a{font-size:.82rem}
+  .hero-grid{gap:2rem}
+}
+
+/* ===== Phones (portrait) ===== */
+@media (max-width:600px){
+  body{font-size:1rem}
+  .wrap{width:calc(100% - 2rem)}
+  section{padding:3.8rem 0}
+  .fact{flex-direction:column;gap:.2rem;padding:1.1rem 0}
+  .fact strong{font-size:2.2rem}
+  .places li{padding-right:.9rem;margin-right:.9rem}
+  .portrait-label{font-size:1rem;padding:.7rem 1rem;bottom:1.5rem}
+  .schools li{font-size:1.3rem}
+  .topics{font-size:1.15rem}
+  .feature .photo{min-height:20rem}
+}
+
+/* ===== Very small phones ===== */
+@media (max-width:360px){
+  html{font-size:90%}
+  .portrait{width:88%}
+}
+
+/* ===== Phones turned sideways / short screens ===== */
+@media (max-height:520px) and (orientation:landscape){
+  .hero{min-height:auto;padding:5.5rem 0 3rem}
+  .portrait{width:min(42%,15rem)}
+  .feature .photo{min-height:16rem}
+  .loader span{font-size:1.6rem}
+}
+
+/* ===== Large monitors and TVs: scale everything up proportionally ===== */
+@media (min-width:1600px){html{font-size:112.5%}}
+@media (min-width:1920px){html{font-size:125%}}
+@media (min-width:2560px){html{font-size:175%}}
+@media (min-width:3400px){html{font-size:250%}}
+
+/* ===== Touch screens: no hover-only effects ===== */
+@media (hover:none){
+  .skills li:hover{letter-spacing:inherit;color:inherit}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .photo::after{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Page loader: disappears as soon as the page has loaded -->
+<div class="loader" aria-hidden="true"><span>Kajal Mulani</span></div>
+
+<!-- ================= NAVIGATION ================= -->
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#hero">Kajal Mulani</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <ul class="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#achievements">Recognition</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#contact">The Studio</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= 1. HERO ================= -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="roles">CAKE ARTIST | CULINARY EXPERT | COOKING INSTRUCTOR</p>
+      <h1>Crafting Experiences Through the Art of Baking.</h1>
+      <p>Kajal Mulani is a passionate cake artist and culinary enthusiast with over 15 years of cooking experience and 7 years of dedicated baking expertise. Through creativity, craftsmanship and culinary education, she continues to inspire people through the art of cooking and baking.</p>
+      <a class="explore" href="#about">Explore her journey <b>&darr;</b></a>
+    </div>
+
+    <!-- MAIN PORTRAIT: replace images/kajal-portrait.jpg -->
+    <div class="portrait">
+      <div class="photo in">
+        <img src="kajal-portrait.jpg" alt="Portrait of Kajal Mulani, cake artist and culinary expert" style="object-position:50% 20%" fetchpriority="high">
+      </div>
+      <div class="portrait-label">Kajal Mulani | The Cake Studio</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2. ABOUT ================= -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="kicker">About Kajal</span>
+      <h2>A Journey Built on Passion &amp; Creativity</h2>
+      <div class="about-text">
+        <p>Kajal works as a cake artist and culinary expert, and she loves teaching and sharing what she knows about food. She has conducted cooking and baking workshops and continues to learn and grow in her craft.</p>
+      </div>
+    </div>
+    <div class="facts reveal">
+      <div class="fact"><strong>15+</strong><span>years of cooking experience</span></div>
+      <div class="fact"><strong>7</strong><span>years of dedicated baking expertise</span></div>
+      <div class="fact"><strong>Cake</strong><span>artist and culinary expert</span></div>
+      <div class="fact"><strong>Teach</strong><span>a passion for sharing culinary knowledge</span></div>
+      <div class="fact"><strong>Host</strong><span>experience conducting cooking and baking workshops</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. PROFESSIONAL JOURNEY ================= -->
+<section class="journey" id="journey">
+  <div class="wrap">
+    <span class="kicker reveal">Professional Journey</span>
+    <h2 class="reveal">Stages of a Growing Craft</h2>
+    <div class="timeline">
+      <div class="step reveal"><h3>Years of cooking</h3><p>Began developing her culinary experience through many years of cooking.</p></div>
+      <div class="step reveal"><h3>Baking and cake artistry</h3><p>Built dedicated expertise in baking and cake artistry.</p></div>
+      <div class="step reveal"><h3>Wedding cake training</h3><p>Received professional wedding cake training in Delhi.</p></div>
+      <div class="step reveal"><h3>Workshops and teaching</h3><p>Conducted workshops and teaching sessions.</p></div>
+      <div class="step reveal"><h3>Competitions and education</h3><p>Continued developing her professional identity through competitions and culinary education.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. ACHIEVEMENTS ================= -->
+<section class="achievements" id="achievements">
+  <div class="wrap">
+    <span class="kicker reveal">Achievements &amp; Recognition</span>
+    <h2 class="reveal">Moments Worth Celebrating</h2>
+
+    <div class="ach-pair">
+      <!-- Achievement 1: replace images/superchef-award.jpg -->
+      <article class="ach reveal">
+        <div class="photo"><img src="superchef-award.jpg" alt="Kajal Mulani receiving the Super Chef Rajasthan award" style="object-position:50% 30%" loading="lazy"></div>
+        <h3>Super Chef Rajasthan Winner</h3>
+        <p>Winner of the Rajasthan SuperChef Cooking Competition held in Jaipur.</p>
+      </article>
+
+      <!-- Achievement 2: replace images/national-qualification.jpg -->
+      <article class="ach reveal">
+        <div class="photo"><img src="national-qualification.jpg" alt="Kajal Mulani after qualifying for the national level" style="object-position:50% 30%" loading="lazy"></div>
+        <h3>Qualified for Nationals</h3>
+        <p>Cleared the state-level tournament and qualified for the national level.</p>
+      </article>
+    </div>
+
+    <!-- Achievement 3 (featured): replace images/chef-kunal-kapur.jpg -->
+    <article class="feature reveal">
+      <div class="photo"><img src="chef-kunal-kapur.jpg" alt="Kajal Mulani with Chef Kunal Kapur" style="object-position:50% 25%" loading="lazy"></div>
+      <div class="feature-text">
+        <span class="kicker">A Special Meeting</span>
+        <h3>A Special Meeting with Chef Kunal Kapur</h3>
+        <p>A memorable moment in Kajal's culinary journey, during superchef competition she made a chef's kunal kaphoor favorite dish baklava in air fryer which forced him to say that 
+            ' This dish also cannot be made by me'.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= 5. TEACHING ================= -->
+<section class="teaching" id="teaching">
+  <div class="wrap teach-grid">
+    <!-- Combined teaching photo: replace images/teaching-experience.jpg -->
+    <div class="photo reveal"><img src="teaching-experience.jpg" alt="Kajal Mulani teaching cooking and baking workshops" style="object-position:50% 35%" loading="lazy"></div>
+    <div class="reveal">
+      <span class="kicker">Teaching &amp; Culinary Education</span>
+      <h2>Sharing Knowledge. Inspiring Creativity.</h2>
+      <p>Kajal has taught and conducted workshops at:</p>
+      <ul class="schools">
+        <li>MSS Kishangarh</li>
+        <li>Presidency School, Ajmer</li>
+        <li>Mayo College Girls' School, Ajmer</li>
+      </ul>
+      <p class="topics-title">Her home cooking and baking classes have covered</p>
+      <p class="topics">
+        <span>Cookies</span><span>Ice cream</span><span>Tea cakes</span><span>Biryani</span><span>Vegetables</span><span>Snacks</span><span>Jar cakes</span><span>Kulfi and faluda</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. TRAINING ================= -->
+<section class="training" id="training">
+  <div class="wrap train-grid">
+    <div class="reveal">
+      <span class="kicker">Professional Training</span>
+      <h2>Continuous Learning. Creative Excellence.</h2>
+      <p>Kajal received professional wedding cake training in Delhi, adding to her years of hands-on baking and cake artistry.</p>
+    </div>
+    <!-- Training photo: replace images/wedding-cake-training.jpg -->
+    <div class="photo reveal"><img src="wedding-cake-training.jpeg" alt="Kajal Mulani during her wedding cake training in Delhi" style="object-position:50% 30%" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ================= 7. EXPERTISE ================= -->
+<section class="expertise" id="expertise">
+  <div class="wrap">
+    <span class="kicker reveal">Areas of Expertise</span>
+    <h2 class="reveal">What Kajal Does Best</h2>
+    <ul class="skills reveal">
+      <li>Cake Making</li>
+      <li>Cake Decoration</li>
+      <li>Creative Baking</li>
+      <li>Wedding Cakes</li>
+      <li>Home Cooking</li>
+      <li>Culinary Teaching</li>
+      <li>Cooking Workshops</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 8. REACH ================= -->
+<section class="reach" id="reach">
+  <div class="wrap">
+    <span class="kicker reveal">Professional Reach</span>
+    <h2 class="reveal">Where Her Work Has Travelled</h2>
+    <ul class="places reveal">
+      <li>Kishangarh</li><li>Ajmer</li><li>Jaipur</li><li>Makrana</li><li>Sikar</li><li>Kuchaman</li><li>Beawar</li><li>Nasirabad</li><li>Pushkar</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= 9. PHILOSOPHY ================= -->
+<section class="philosophy" id="philosophy">
+  <div class="wrap">
+    <blockquote class="reveal">Every creation begins with an idea, a little imagination and a passion for perfection. For Kajal Mulani, baking is more than preparing cakes; it is about creating memorable experiences, sharing knowledge and continuously exploring the art of culinary creativity.</blockquote>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= 10. FOOTER ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <h2 class="reveal">KAJAL MULANI</h2>
+    <p class="roles reveal" style="margin-inline:auto">Cake Artist | Culinary Expert | Cooking Instructor</p>
+    <p class="studio reveal" style="margin-inline:auto">THE CAKE STUDIO</p>
+    <p class="place reveal">Kishangarh, Ajmer, Rajasthan, India</p>
+    <small>&copy; <span id="year"></span> Kajal Mulani</small>
+  </div>
+</footer>
+
+<script>
+/* ===== Loader: hide once everything has loaded (with a safety timeout) ===== */
+(function(){
+  var done=function(){document.body.classList.add('loaded')};
+  window.addEventListener('load',function(){setTimeout(done,350)});
+  setTimeout(done,2500);
+})();
+
+/* ===== Header turns solid after scrolling ===== */
+var header=document.getElementById('top');
+window.addEventListener('scroll',function(){
+  header.classList.toggle('solid',window.scrollY>40);
+},{passive:true});
+
+/* ===== Mobile menu ===== */
+var burger=document.querySelector('.burger');
+function setMenu(open){
+  header.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',open);
+  burger.setAttribute('aria-label',open?'Close menu':'Open menu');
+}
+burger.addEventListener('click',function(){setMenu(!header.classList.contains('open'))});
+document.querySelectorAll('.menu a').forEach(function(a){
+  a.addEventListener('click',function(){setMenu(false)});
+});
+
+/* ===== Scroll reveal for text and images ===== */
+var items=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+    });
+  },{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+  items.forEach(function(el){io.observe(el)});
+}else{
+  items.forEach(function(el){el.classList.add('in')});
+}
+
+/* ===== Footer year ===== */
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
